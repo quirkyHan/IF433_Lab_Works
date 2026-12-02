@@ -42,4 +42,5 @@ fun main(){
         println("Peringatan ke pemilik: ${error.message}")
         println("Opsional: Berikan kebab secara manual")
     }
+
 }

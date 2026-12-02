@@ -9,5 +9,13 @@ fun dispenseKibble(requestedGram: Int, availableGram: Int, isJammed: Boolean): I
         throw DispenserJamException()
     }
 
+    if(requestedGram > availableGram){
+        throw FoodEmptyExceptiom(requestedGram, requestedGram)
+    }
+
     return availableGram - requestedGram
+}
+
+fun main(){
+    var currentKibbleStock = 50;
 }

@@ -10,24 +10,32 @@ fun dispenseKibble(requestedGram: Int, availableGram: Int, isJammed: Boolean): I
     }
 
     if(requestedGram > availableGram){
-        throw FoodEmptyExceptiom(requestedGram, availableGram)
+        throw FoodEmptyException(requestedGram, availableGram)
     }
 
     return availableGram - requestedGram
 }
 
 fun main(){
-    var currentKibbleStock = 50;
+    var currentKibbleStock = 50
 
     try{
         dispenseKibble(80, currentKibbleStock, false)
     } catch(e: DispenserJamException){
         println("Error: ${e.message}")
-    } catch (e: FoodEmptyExceptiom) {
+    } catch (e: FoodEmptyException) {
         println("Error: ${e.message}")
     } catch (e: Exception) {
         println("Terjadi kesalahan: ${e.message}")
     } finally {
         println("Siklus pengecekan dispenser pagi selesai")
+    }
+
+    runCatching {
+        dispenseKibble(30, 1000, false)
+    }.onSuccess {
+        sisa -> println("Makan sore berhasil. Sisa stok: $sisa gr")
+    }.onFailure {
+        e -> println("Gagal: ${e.message}")
     }
 }

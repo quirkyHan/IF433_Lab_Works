@@ -38,6 +38,8 @@ fun main(){
         currentKibbleStock = newStock
         println("Makan sore berhasil. Sisa stok: $newStock gr")
     }.onFailure {
-        e -> println("Gagal: ${e.message}")
+        error ->
+        println("Peringatan ke pemilik: ${error.message}")
+        println("Opsional: Berikan kebab secara manual")
     }
 }

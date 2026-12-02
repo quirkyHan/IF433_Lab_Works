@@ -34,7 +34,9 @@ fun main(){
     runCatching {
         dispenseKibble(30, 1000, false)
     }.onSuccess {
-        sisa -> println("Makan sore berhasil. Sisa stok: $sisa gr")
+        newStock ->
+        currentKibbleStock = newStock
+        println("Makan sore berhasil. Sisa stok: $newStock gr")
     }.onFailure {
         e -> println("Gagal: ${e.message}")
     }

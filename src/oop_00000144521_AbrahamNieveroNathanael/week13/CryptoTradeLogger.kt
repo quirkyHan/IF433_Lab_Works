@@ -50,4 +50,9 @@ fun main() {
     val loaded = loadTrades("crypto_trades.csv")
     println("=== Loaded Trades ===")
     loaded.forEach { println(it) }
+
+    val loadedData = loadTrades("crypto_trades.csv")
+    val totalPnl = loadedData.sumOf { it.pnl }
+
+    println("Total PnL bersih: $totalPnl")
 }

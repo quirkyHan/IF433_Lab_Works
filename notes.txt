@@ -1,0 +1,2 @@
+Line 1: Instalasi Sistem. 
+Line 2: Menambahkan konfigurasi baru. 
